@@ -47,6 +47,9 @@ import {
   updateTradePostMortemJson,
 } from "./db";
 import {
+  triggerOptimization, getRunStatus, cancelRun, listRuns, listConfigBackups, rollbackConfig,
+} from "./optimizer";
+import {
   calculateCurrencyStrength,
   calculateCorrelation,
   detectSession,
@@ -1170,6 +1173,53 @@ export const appRouter = router({
         latestPrices: getAllLatestPrices(),
       };
     }),
+  }),
+
+  // ─── Optimizer (calls Supabase edge function) ─────────────────────
+  optimizer: router({
+    listRuns: protectedProcedure
+      .input(z.object({ limit: z.number().int().min(1).max(50).default(20) }).optional())
+      .query(async ({ input }) => {
+        return listRuns(input?.limit ?? 20);
+      }),
+
+    getStatus: protectedProcedure
+      .input(z.object({ runId: z.string() }))
+      .query(async ({ input }) => {
+        return getRunStatus(input.runId);
+      }),
+
+    trigger: protectedProcedure
+      .input(z.object({
+        dryRun: z.boolean().default(false),
+        trials: z.number().int().min(5).max(100).optional(),
+        coreOnly: z.boolean().default(false),
+      }).optional())
+      .mutation(async ({ input }) => {
+        return triggerOptimization({
+          dryRun: input?.dryRun ?? false,
+          trials: input?.trials,
+          coreOnly: input?.coreOnly ?? false,
+        });
+      }),
+
+    cancel: protectedProcedure
+      .input(z.object({ runId: z.string() }))
+      .mutation(async ({ input }) => {
+        return cancelRun(input.runId);
+      }),
+
+    listBackups: protectedProcedure
+      .input(z.object({ limit: z.number().int().min(1).max(20).default(10) }).optional())
+      .query(async ({ input }) => {
+        return listConfigBackups(input?.limit ?? 10);
+      }),
+
+    rollback: protectedProcedure
+      .input(z.object({ backupId: z.string() }))
+      .mutation(async ({ input }) => {
+        return rollbackConfig(input.backupId);
+      }),
   }),
 });
 export type AppRouter = typeof appRouter;

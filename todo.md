@@ -1040,3 +1040,14 @@
 - [x] Add Import (Upload) button to BotConfigPanel header toolbar with file picker
 - [x] Add validation on import (schema check, version compatibility)
 - [x] Write vitest tests for export/import procedures
+## Optimizer Dashboard Page
+- [x] Create OptimizerView page component with run history, trigger, and progress tracking
+- [x] Add tRPC procedures for optimizer: listRuns, getRunStatus, triggerRun, cancelRun, rollbackConfig
+- [x] Add "Optimizer" nav item to AppShell (ViewId, NAV_ITEMS, lazy-mount)
+- [x] Show run history as cards (status, progress, scores, timestamps, apply outcome)
+- [x] Add "Start Optimization" button with config options (trials, dry run, core-only)
+- [x] Show live progress bar when a run is active (poll every 5s)
+- [x] Show results summary: baseline vs best score, improvement %, walk-forward verdict
+- [x] Add rollback button on applied runs (restores config from config_backups table)
+- [x] Mobile-friendly: stack cards vertically, no horizontal scroll
+- [x] Write vitest tests for optimizer tRPC procedures

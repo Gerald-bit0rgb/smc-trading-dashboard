@@ -10,7 +10,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import {
   LayoutDashboard, LineChart, Bot, BookOpen, Settings,
-  Wifi, WifiOff, Clock, Activity, Search, FlaskConical
+  Wifi, WifiOff, Clock, Activity, Search, FlaskConical, Zap
 } from 'lucide-react';
 
 import { useGlobalPriceFeed } from '@/hooks/useWebSocketPrices';
@@ -24,8 +24,9 @@ import JournalView from '@/pages/JournalView';
 import SettingsView from '@/pages/SettingsView';
 import ICTAnalysis from '@/pages/ICTAnalysis';
 import BacktestView from '@/pages/BacktestView';
+import OptimizerView from '@/pages/OptimizerView';
 
-export type ViewId = 'dashboard' | 'chart' | 'ict' | 'bot' | 'journal' | 'backtest' | 'settings';
+export type ViewId = 'dashboard' | 'chart' | 'ict' | 'bot' | 'journal' | 'backtest' | 'optimizer' | 'settings';
 
 interface NavItem {
   id: ViewId;
@@ -41,7 +42,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'bot', icon: Bot, label: 'Bot', shortcut: '4' },
   { id: 'journal', icon: BookOpen, label: 'Journal', shortcut: '5' },
   { id: 'backtest', icon: FlaskConical, label: 'Backtest', shortcut: '6' },
-  { id: 'settings', icon: Settings, label: 'Settings', shortcut: '7' },
+  { id: 'optimizer', icon: Zap, label: 'Optimizer', shortcut: '7' },
+  { id: 'settings', icon: Settings, label: 'Settings', shortcut: '8' },
 ];
 
 // Mobile bottom bar shows 5 primary items (most used)
@@ -285,6 +287,11 @@ export default function AppShell() {
           {mountedViews.has('backtest') && (
             <div className="absolute inset-0 overflow-auto" style={{ display: activeView === 'backtest' ? 'block' : 'none' }}>
               <BacktestView />
+            </div>
+          )}
+          {mountedViews.has('optimizer') && (
+            <div className="absolute inset-0 overflow-auto" style={{ display: activeView === 'optimizer' ? 'block' : 'none' }}>
+              <OptimizerView />
             </div>
           )}
           {mountedViews.has('settings') && (
