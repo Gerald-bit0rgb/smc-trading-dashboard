@@ -430,11 +430,16 @@ export default function BotView() {
   }, [filteredTradeHistory]);
 
   if (!isAuthenticated) {
+    const loginUrl = getLoginUrl();
     return (
       <div className="flex-1 flex items-center justify-center">
-        <a href={getLoginUrl()} className="px-6 py-3 bg-emerald-500 text-white font-bold uppercase tracking-wider hover:bg-emerald-400 transition">
-          Login to Trade
-        </a>
+        {loginUrl ? (
+          <a href={loginUrl} className="px-6 py-3 bg-emerald-500 text-white font-bold uppercase tracking-wider hover:bg-emerald-400 transition">
+            Login to Trade
+          </a>
+        ) : (
+          <p className="text-muted-foreground">Sign-in is unavailable. Please contact the administrator.</p>
+        )}
       </div>
     );
   }

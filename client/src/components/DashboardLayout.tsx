@@ -57,6 +57,7 @@ export default function DashboardLayout({
   }
 
   if (!user) {
+    const loginUrl = getLoginUrl();
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex flex-col items-center gap-8 p-8 max-w-md w-full">
@@ -68,15 +69,21 @@ export default function DashboardLayout({
               Access to this dashboard requires authentication. Continue to launch the login flow.
             </p>
           </div>
-          <Button
-            onClick={() => {
-              window.location.href = getLoginUrl();
-            }}
-            size="lg"
-            className="w-full shadow-lg hover:shadow-xl transition-all"
-          >
-            Sign in
-          </Button>
+          {loginUrl ? (
+            <Button
+              onClick={() => {
+                window.location.href = loginUrl;
+              }}
+              size="lg"
+              className="w-full shadow-lg hover:shadow-xl transition-all"
+            >
+              Sign in
+            </Button>
+          ) : (
+            <p className="text-sm text-muted-foreground text-center">
+              Sign-in is unavailable. Please contact the administrator.
+            </p>
+          )}
         </div>
       </div>
     );

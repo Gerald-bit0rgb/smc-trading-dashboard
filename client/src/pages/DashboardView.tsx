@@ -185,14 +185,19 @@ export default function DashboardView() {
   }, [scanCount, signalCount, tradeCount, rejectedCount]);
 
   if (!isAuthenticated) {
+    const loginUrl = getLoginUrl();
     return (
       <div className="flex-1 flex items-center justify-center">
-        <a
-          href={getLoginUrl()}
-          className="px-6 py-3 bg-emerald-500 text-white font-bold uppercase tracking-wider hover:bg-emerald-400 transition"
-        >
-          Login to View Dashboard
-        </a>
+        {loginUrl ? (
+          <a
+            href={loginUrl}
+            className="px-6 py-3 bg-emerald-500 text-white font-bold uppercase tracking-wider hover:bg-emerald-400 transition"
+          >
+            Login to View Dashboard
+          </a>
+        ) : (
+          <p className="text-muted-foreground">Sign-in is unavailable. Please contact the administrator.</p>
+        )}
       </div>
     );
   }
